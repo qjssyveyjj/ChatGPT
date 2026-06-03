@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    # 从 backend/.env 读取 API Key 等（pydantic-settings 会读取容器环境变量）
+    env_file:
+      - ./backend/.env
+    environment:
+      # 覆盖到挂载卷，保证数据库与上传文件持久化
+      DATABASE_URL: sqlite:////app/data/chat.db
+      UPLOAD_DIR: /app/data/uploads
+    volumes:
+      - backend_data:/app/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    restart: unless-stopped
+
+volumes:
+  backend_data:

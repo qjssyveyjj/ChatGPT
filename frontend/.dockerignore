@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.dockerignore
+Dockerfile
+*.local
+.DS_Store
